@@ -1,0 +1,613 @@
+{
+  "project": "customer-segmentation-rfm",
+  "dataset": {
+    "name": "UCI Online Retail II",
+    "source_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "bytes": 45622418,
+    "rows_raw": 1067371,
+    "rows_final_lines": 794165,
+    "invoices_in_both_sheets": 1088,
+    "duplicate_rows_cross_sheet": 22844,
+    "duplicate_rows_within_sheet": 11491
+  },
+  "metrics": {
+    "top_quintile_revenue_share_pct": {
+      "value": 76.77,
+      "display": "76.77",
+      "unit": "%",
+      "label": "Share of net revenue from the top 20% of customers by spend"
+    },
+    "top_quintile_n_customers": {
+      "value": 1170.0,
+      "display": "1170",
+      "unit": "customers",
+      "label": "Customers in the top monetary quintile"
+    },
+    "bottom_three_quintiles_revenue_share_pct": {
+      "value": 10.14,
+      "display": "10.14",
+      "unit": "%",
+      "label": "Share of net revenue from the bottom 60% of customers by spend"
+    },
+    "raw_rows": {
+      "value": 1067371.0,
+      "display": "1067371",
+      "unit": "rows",
+      "label": "Rows in the raw UCI Online Retail II workbook (both sheets)"
+    },
+    "clean_transaction_lines": {
+      "value": 794165.0,
+      "display": "794165",
+      "unit": "lines",
+      "label": "Clean invoice lines retained for analysis (line grain)"
+    },
+    "clean_orders": {
+      "value": 43876.0,
+      "display": "43876",
+      "unit": "orders",
+      "label": "Distinct invoices retained, purchases and returns (order grain)"
+    },
+    "clean_purchase_orders": {
+      "value": 36594.0,
+      "display": "36594",
+      "unit": "orders",
+      "label": "Distinct purchase invoices, excluding cancellations"
+    },
+    "rows_dropped_total": {
+      "value": 273206.0,
+      "display": "273206",
+      "unit": "rows",
+      "label": "Raw rows removed by the cleaning chain"
+    },
+    "n_customers_scored": {
+      "value": 5852.0,
+      "display": "5852",
+      "unit": "customers",
+      "label": "Customers with at least one purchase, scored on RFM"
+    },
+    "return_only_customers_excluded": {
+      "value": 23.0,
+      "display": "23",
+      "unit": "customers",
+      "label": "Customers whose only activity is a return; no purchase, so unscoreable"
+    },
+    "invoices_in_both_sheets": {
+      "value": 1088.0,
+      "display": "1088",
+      "unit": "invoices",
+      "label": "Invoices republished in both workbook sheets during the Dec 2010 overlap"
+    },
+    "duplicate_rows_cross_sheet": {
+      "value": 22844.0,
+      "display": "22844",
+      "unit": "rows",
+      "label": "Duplicate rows caused by the cross-sheet overlap"
+    },
+    "duplicate_rows_within_sheet": {
+      "value": 11491.0,
+      "display": "11491",
+      "unit": "rows",
+      "label": "Duplicate rows repeated inside a single sheet"
+    },
+    "pct_churn_risk_behavioural": {
+      "value": 50.44,
+      "display": "50.44",
+      "unit": "%",
+      "label": "Customers past the 80th percentile of their own inter-purchase gap"
+    },
+    "n_churn_risk_customers": {
+      "value": 2952.0,
+      "display": "2952",
+      "unit": "customers",
+      "label": "Customers flagged at churn risk by the behavioural rule"
+    },
+    "pct_churn_risk_quintile_rule": {
+      "value": 20.01,
+      "display": "20.01",
+      "unit": "%",
+      "label": "Share flagged if you simply take the worst recency quintile (true by construction)"
+    },
+    "churn_risk_net_revenue_at_stake": {
+      "value": 3939825.14,
+      "display": "3939825.14",
+      "unit": "GBP",
+      "label": "Lifetime net revenue of the customers flagged at churn risk"
+    },
+    "pct_at_risk_in_top_monetary_quintile": {
+      "value": 20.94,
+      "display": "20.94",
+      "unit": "%",
+      "label": "Churn-risk rate among top-quintile customers"
+    },
+    "n_at_risk_in_top_monetary_quintile": {
+      "value": 245.0,
+      "display": "245",
+      "unit": "customers",
+      "label": "Top-quintile customers at churn risk (the priority retention list)"
+    },
+    "at_risk_top_quintile_net_revenue": {
+      "value": 2313336.6,
+      "display": "2313336.60",
+      "unit": "GBP",
+      "label": "Lifetime net revenue of top-quintile customers at churn risk"
+    },
+    "median_first_repeat_gap_days": {
+      "value": 57.0,
+      "display": "57.0",
+      "unit": "days",
+      "label": "Median days between a customer first and second purchase"
+    },
+    "pct_never_returned": {
+      "value": 23.1,
+      "display": "23.10",
+      "unit": "%",
+      "label": "Customers observed at least 180 days who never placed a second order"
+    },
+    "n_never_returned": {
+      "value": 1145.0,
+      "display": "1145",
+      "unit": "customers",
+      "label": "Customers observed at least 180 days with exactly one order"
+    },
+    "pct_never_returned_uncensored": {
+      "value": 27.65,
+      "display": "27.65",
+      "unit": "%",
+      "label": "Same measure without the 180-day floor (biased upward by right-censoring)"
+    },
+    "month1_retention_pct": {
+      "value": 23.34,
+      "display": "23.34",
+      "unit": "%",
+      "label": "Share of a cohort purchasing again in the month after acquisition"
+    },
+    "month6_retention_pct": {
+      "value": 22.17,
+      "display": "22.17",
+      "unit": "%",
+      "label": "Share of a cohort purchasing in month 6 after acquisition"
+    },
+    "month12_retention_pct": {
+      "value": 22.74,
+      "display": "22.74",
+      "unit": "%",
+      "label": "Share of a cohort purchasing in month 12 after acquisition"
+    },
+    "champions_n_customers": {
+      "value": 1463.0,
+      "display": "1463",
+      "unit": "customers",
+      "label": "Customers in the Champions segment"
+    },
+    "champions_pct_customers": {
+      "value": 25.0,
+      "display": "25.00",
+      "unit": "%",
+      "label": "Champions as a share of scored customers"
+    },
+    "champions_pct_revenue": {
+      "value": 70.12,
+      "display": "70.12",
+      "unit": "%",
+      "label": "Champions share of net revenue"
+    },
+    "hibernating_pct_customers": {
+      "value": 25.82,
+      "display": "25.82",
+      "unit": "%",
+      "label": "Hibernating as a share of scored customers"
+    },
+    "hibernating_pct_revenue": {
+      "value": 3.7,
+      "display": "3.70",
+      "unit": "%",
+      "label": "Hibernating share of net revenue"
+    },
+    "sensitivity_top_quintile_share_no_dedup": {
+      "value": 76.89,
+      "display": "76.89",
+      "unit": "%",
+      "label": "Headline recomputed WITHOUT deduplication, to show the cleaning decision cost"
+    },
+    "total_net_revenue": {
+      "value": 16360035.42,
+      "display": "16360035.42",
+      "unit": "GBP",
+      "label": "Net revenue across all scored customers"
+    }
+  },
+  "facts": {
+    "snapshot_date": {
+      "value": "2011-12-10",
+      "label": "Analysis snapshot; derived as the day after the last event in the data"
+    },
+    "data_first_date": {
+      "value": "2009-12-01",
+      "label": "First transaction date retained"
+    },
+    "data_last_date": {
+      "value": "2011-12-09",
+      "label": "Last transaction date retained"
+    },
+    "churn_risk_definition": {
+      "value": "recency_days > p80 of the customer own inter-purchase gaps; single-purchase customers compared against the median first-repeat gap of 57.0 days",
+      "label": "The churn rule, stated so it can be argued with"
+    }
+  },
+  "drop_log": [
+    {
+      "step_no": 1,
+      "step": "deduplicate",
+      "reason": "Exact duplicate business rows; mostly the 2010-12-01..09 cross-sheet republication",
+      "rows_in": 1067371,
+      "rows_out": 1033036,
+      "rows_dropped": 34335
+    },
+    {
+      "step_no": 2,
+      "step": "drop_adjustment_invoices",
+      "reason": "A-prefixed \"Adjust bad debt\" ledger entries, no customer attached",
+      "rows_in": 1033036,
+      "rows_out": 1033030,
+      "rows_dropped": 6
+    },
+    {
+      "step_no": 3,
+      "step": "drop_null_customer",
+      "reason": "No customer_id, so the line cannot be attributed to a customer for RFM",
+      "rows_in": 1033030,
+      "rows_out": 797885,
+      "rows_dropped": 235145
+    },
+    {
+      "step_no": 4,
+      "step": "drop_admin_stock_codes",
+      "reason": "Postage, carriage, fees, manual adjustments, samples and test products (explicit denylist)",
+      "rows_in": 797885,
+      "rows_out": 794225,
+      "rows_dropped": 3660
+    },
+    {
+      "step_no": 5,
+      "step": "drop_nonpositive_price_or_zero_qty",
+      "reason": "Price <= 0 (giveaways/stubs) or quantity = 0; negative quantities are KEPT as returns",
+      "rows_in": 794225,
+      "rows_out": 794165,
+      "rows_dropped": 60
+    }
+  ],
+  "segment_summary": [
+    {
+      "segment": "Champions",
+      "n_customers": 1463,
+      "pct_customers": 25.0,
+      "net_revenue": 11471185.48,
+      "pct_revenue": 70.12,
+      "avg_recency_days": 20.5,
+      "avg_frequency": 15.6,
+      "avg_net_revenue": 7840.86
+    },
+    {
+      "segment": "Loyal",
+      "n_customers": 1216,
+      "pct_customers": 20.78,
+      "net_revenue": 2406869.47,
+      "pct_revenue": 14.71,
+      "avg_recency_days": 78.3,
+      "avg_frequency": 5.4,
+      "avg_net_revenue": 1979.33
+    },
+    {
+      "segment": "At Risk",
+      "n_customers": 360,
+      "pct_customers": 6.15,
+      "net_revenue": 996996.69,
+      "pct_revenue": 6.09,
+      "avg_recency_days": 342.7,
+      "avg_frequency": 7.64,
+      "avg_net_revenue": 2769.44
+    },
+    {
+      "segment": "Hibernating",
+      "n_customers": 1511,
+      "pct_customers": 25.82,
+      "net_revenue": 605658.5,
+      "pct_revenue": 3.7,
+      "avg_recency_days": 456.9,
+      "avg_frequency": 1.25,
+      "avg_net_revenue": 400.83
+    },
+    {
+      "segment": "Needs Attention",
+      "n_customers": 471,
+      "pct_customers": 8.05,
+      "net_revenue": 440523.29,
+      "pct_revenue": 2.69,
+      "avg_recency_days": 387.1,
+      "avg_frequency": 2.95,
+      "avg_net_revenue": 935.29
+    },
+    {
+      "segment": "New / Promising",
+      "n_customers": 446,
+      "pct_customers": 7.62,
+      "net_revenue": 238218.83,
+      "pct_revenue": 1.46,
+      "avg_recency_days": 28.2,
+      "avg_frequency": 1.47,
+      "avg_net_revenue": 534.12
+    },
+    {
+      "segment": "Others",
+      "n_customers": 385,
+      "pct_customers": 6.58,
+      "net_revenue": 200583.16,
+      "pct_revenue": 1.23,
+      "avg_recency_days": 105.6,
+      "avg_frequency": 1.36,
+      "avg_net_revenue": 521.0
+    }
+  ],
+  "monetary_quintiles": [
+    {
+      "monetary_quintile": 5,
+      "n_customers": 1170,
+      "net_revenue": 12559936.28,
+      "pct_revenue": 76.77
+    },
+    {
+      "monetary_quintile": 4,
+      "n_customers": 1170,
+      "net_revenue": 2140285.43,
+      "pct_revenue": 13.08
+    },
+    {
+      "monetary_quintile": 3,
+      "n_customers": 1170,
+      "net_revenue": 1000334.02,
+      "pct_revenue": 6.11
+    },
+    {
+      "monetary_quintile": 2,
+      "n_customers": 1171,
+      "net_revenue": 478944.12,
+      "pct_revenue": 2.93
+    },
+    {
+      "monetary_quintile": 1,
+      "n_customers": 1171,
+      "net_revenue": 180535.57,
+      "pct_revenue": 1.1
+    }
+  ],
+  "cohort_retention_avg": [
+    {
+      "month_offset": 0,
+      "n_cohorts_contributing": 24,
+      "customers_observed": 5824.0,
+      "customers_active": 5824.0,
+      "pct_retained": 100.0
+    },
+    {
+      "month_offset": 1,
+      "n_cohorts_contributing": 23,
+      "customers_observed": 5633.0,
+      "customers_active": 1315.0,
+      "pct_retained": 23.34
+    },
+    {
+      "month_offset": 2,
+      "n_cohorts_contributing": 22,
+      "customers_observed": 5412.0,
+      "customers_active": 1277.0,
+      "pct_retained": 23.6
+    },
+    {
+      "month_offset": 3,
+      "n_cohorts_contributing": 21,
+      "customers_observed": 5224.0,
+      "customers_active": 1305.0,
+      "pct_retained": 24.98
+    },
+    {
+      "month_offset": 4,
+      "n_cohorts_contributing": 20,
+      "customers_observed": 5117.0,
+      "customers_active": 1167.0,
+      "pct_retained": 22.81
+    },
+    {
+      "month_offset": 5,
+      "n_cohorts_contributing": 19,
+      "customers_observed": 5016.0,
+      "customers_active": 1097.0,
+      "pct_retained": 21.87
+    },
+    {
+      "month_offset": 6,
+      "n_cohorts_contributing": 18,
+      "customers_observed": 4908.0,
+      "customers_active": 1088.0,
+      "pct_retained": 22.17
+    },
+    {
+      "month_offset": 7,
+      "n_cohorts_contributing": 17,
+      "customers_observed": 4797.0,
+      "customers_active": 1044.0,
+      "pct_retained": 21.76
+    },
+    {
+      "month_offset": 8,
+      "n_cohorts_contributing": 16,
+      "customers_observed": 4691.0,
+      "customers_active": 934.0,
+      "pct_retained": 19.91
+    },
+    {
+      "month_offset": 9,
+      "n_cohorts_contributing": 15,
+      "customers_observed": 4512.0,
+      "customers_active": 877.0,
+      "pct_retained": 19.44
+    },
+    {
+      "month_offset": 10,
+      "n_cohorts_contributing": 14,
+      "customers_observed": 4387.0,
+      "customers_active": 864.0,
+      "pct_retained": 19.69
+    },
+    {
+      "month_offset": 11,
+      "n_cohorts_contributing": 13,
+      "customers_observed": 4315.0,
+      "customers_active": 942.0,
+      "pct_retained": 21.83
+    },
+    {
+      "month_offset": 12,
+      "n_cohorts_contributing": 12,
+      "customers_observed": 4239.0,
+      "customers_active": 964.0,
+      "pct_retained": 22.74
+    },
+    {
+      "month_offset": 13,
+      "n_cohorts_contributing": 11,
+      "customers_observed": 3913.0,
+      "customers_active": 770.0,
+      "pct_retained": 19.68
+    },
+    {
+      "month_offset": 14,
+      "n_cohorts_contributing": 10,
+      "customers_observed": 3538.0,
+      "customers_active": 643.0,
+      "pct_retained": 18.17
+    },
+    {
+      "month_offset": 15,
+      "n_cohorts_contributing": 9,
+      "customers_observed": 3299.0,
+      "customers_active": 669.0,
+      "pct_retained": 20.28
+    },
+    {
+      "month_offset": 16,
+      "n_cohorts_contributing": 8,
+      "customers_observed": 3136.0,
+      "customers_active": 632.0,
+      "pct_retained": 20.15
+    },
+    {
+      "month_offset": 17,
+      "n_cohorts_contributing": 7,
+      "customers_observed": 2951.0,
+      "customers_active": 633.0,
+      "pct_retained": 21.45
+    },
+    {
+      "month_offset": 18,
+      "n_cohorts_contributing": 6,
+      "customers_observed": 2684.0,
+      "customers_active": 565.0,
+      "pct_retained": 21.05
+    },
+    {
+      "month_offset": 19,
+      "n_cohorts_contributing": 5,
+      "customers_observed": 2429.0,
+      "customers_active": 563.0,
+      "pct_retained": 23.18
+    },
+    {
+      "month_offset": 20,
+      "n_cohorts_contributing": 4,
+      "customers_observed": 2135.0,
+      "customers_active": 515.0,
+      "pct_retained": 24.12
+    },
+    {
+      "month_offset": 21,
+      "n_cohorts_contributing": 3,
+      "customers_observed": 1694.0,
+      "customers_active": 433.0,
+      "pct_retained": 25.56
+    },
+    {
+      "month_offset": 22,
+      "n_cohorts_contributing": 2,
+      "customers_observed": 1319.0,
+      "customers_active": 382.0,
+      "pct_retained": 28.96
+    },
+    {
+      "month_offset": 23,
+      "n_cohorts_contributing": 1,
+      "customers_observed": 951.0,
+      "customers_active": 386.0,
+      "pct_retained": 40.59
+    }
+  ],
+  "churn_risk_by_value": [
+    {
+      "monetary_quintile": 5,
+      "n_customers": 1170,
+      "n_at_risk": 245,
+      "pct_at_risk": 20.94,
+      "at_risk_net_revenue": 2313336.6
+    },
+    {
+      "monetary_quintile": 4,
+      "n_customers": 1170,
+      "n_at_risk": 391,
+      "pct_at_risk": 33.42,
+      "at_risk_net_revenue": 686716.22
+    },
+    {
+      "monetary_quintile": 3,
+      "n_customers": 1170,
+      "n_at_risk": 565,
+      "pct_at_risk": 48.29,
+      "at_risk_net_revenue": 475463.29
+    },
+    {
+      "monetary_quintile": 2,
+      "n_customers": 1171,
+      "n_at_risk": 793,
+      "pct_at_risk": 67.72,
+      "at_risk_net_revenue": 318916.78
+    },
+    {
+      "monetary_quintile": 1,
+      "n_customers": 1171,
+      "n_at_risk": 958,
+      "pct_at_risk": 81.81,
+      "at_risk_net_revenue": 145392.25
+    }
+  ],
+  "churn_risk_by_rule": [
+    {
+      "rule_applied": "cohort_median_first_repeat",
+      "n_customers": 1618,
+      "n_at_risk": 1389,
+      "pct_at_risk": 85.85,
+      "at_risk_net_revenue": 467946.44
+    },
+    {
+      "rule_applied": "own_history_p80",
+      "n_customers": 4234,
+      "n_at_risk": 1563,
+      "pct_at_risk": 36.92,
+      "at_risk_net_revenue": 3471878.7
+    }
+  ],
+  "charts": [
+    "revenue_concentration.svg",
+    "rfm_segment_sizes.svg",
+    "cohort_retention.svg",
+    "churn_risk_by_value.svg"
+  ]
+}
