@@ -136,7 +136,9 @@ CREATE OR REPLACE TABLE orders AS
 SELECT
     invoice,
     customer_id,
-    any_value(country)                AS country,
+    -- min(), not any_value(): a handful of invoices carry more than one country string and
+    -- any_value() is nondeterministic, which would make reruns disagree.
+    min(country)                      AS country,
     min(invoice_date)                 AS ordered_at,
     min(invoice_date)::DATE           AS order_date,
     bool_or(is_cancellation)          AS is_cancellation,

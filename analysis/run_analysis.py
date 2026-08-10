@@ -25,6 +25,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+# Make the SVGs byte-reproducible: fix the id hash salt and strip the creation timestamp,
+# so a rerun produces identical files rather than a diff full of dates and random ids.
+matplotlib.rcParams["svg.hashsalt"] = "customer-segmentation-rfm"
+
 # ---------------------------------------------------------------- paths & constants
 ROOT = Path(__file__).resolve().parent.parent
 SQL_DIR = ROOT / "analysis" / "sql"
@@ -136,7 +140,8 @@ def _bare_axes(ax) -> None:
 def _save(fig, name: str) -> str:
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
     out = CHARTS_DIR / name
-    fig.savefig(out, transparent=True, bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(out, transparent=True, bbox_inches="tight", pad_inches=0.02,
+                metadata={"Date": None})
     plt.close(fig)
     print(f"[chart] {out}")
     return str(out)

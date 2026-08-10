@@ -68,7 +68,11 @@ purchases AS (
 )
 SELECT
     p.customer_id,
-    (SELECT any_value(country) FROM orders o WHERE o.customer_id = p.customer_id) AS country,
+    -- Country of the customer's most recent order. Some customers ship to more than one
+    -- country, so this needs a deterministic rule (latest order, then country name) --
+    -- any_value() would silently differ between runs.
+    (SELECT o.country FROM orders o WHERE o.customer_id = p.customer_id
+      ORDER BY o.ordered_at DESC, o.country, o.invoice LIMIT 1)                   AS country,
     p.frequency,
     p.first_purchase_date,
     p.last_purchase_date,
