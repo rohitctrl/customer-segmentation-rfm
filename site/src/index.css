@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    margin: 0;
+    /* overflow-x is clipped on <main> with `clip` rather than `hidden`:
+       `hidden` would make an ancestor a scroll container and break
+       ScrollTrigger's position:fixed pinning. */
+  }
+
+  ::selection {
+    background: #1f2cd1;
+    color: #f0eee7;
+  }
+}
+
+@layer components {
+  /* The paper grain: a very light double-gradient noise field. */
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  }
+
+  .hairline {
+    @apply border-rule/70;
+  }
+
+  .plate {
+    background: #faf9f6;
+    box-shadow: 0 1px 0 rgba(26, 26, 26, 0.06), 0 24px 60px -34px rgba(26, 26, 26, 0.42);
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  .display {
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+    font-weight: 900;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
