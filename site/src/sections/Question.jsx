@@ -14,10 +14,13 @@ export default function Question() {
         opacity: 1,
         ease: 'none',
         stagger: 0.5,
+        // Ends while the section top is still below the fold, so an anchor
+        // jump straight to #finding lands on fully revealed text rather than
+        // on a half-scrubbed paragraph.
         scrollTrigger: {
           trigger: root.current,
-          start: 'top 78%',
-          end: 'bottom 62%',
+          start: 'top 82%',
+          end: 'top 22%',
           scrub: 0.6,
         },
       })
