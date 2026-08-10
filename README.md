@@ -18,10 +18,10 @@ the charts.
 | --- | --- |
 | Net revenue from the top monetary quintile | **76.77%** (1,170 customers) |
 | Net revenue from the bottom three quintiles | 10.14% (3,512 customers) |
-| Customers past their own normal reorder interval | **50.44%** (2,952 of 5,852) |
+| Customers silent longer than their expected reorder interval | **50.44%** (2,952 of 5,852) |
 | Churn-risk rate among top-quintile customers | 20.94% (245 customers) |
-| Lifetime net revenue attached to those 245 | 2,313,336.60 |
-| Customers who never placed a second order (observed 180+ days) | 23.10% |
+| Lifetime net revenue attached to those 245 | GBP 2,313,336.60 |
+| Customers who never placed a second order (observed 180+ days) | 23.10% (1,145 of 4,957) |
 | Repeat purchase rate in month 1 after acquisition | 23.34% |
 | Median days between a first and second purchase | 57.0 |
 
@@ -59,7 +59,8 @@ true by construction and carries no information. The pipeline computes that vers
 
 The rule this project actually uses is behavioural and can come out at any value:
 
-> A customer is at churn risk when `recency_days` exceeds the 80th percentile of that
+> A customer is at churn risk when they have been silent longer than their own expected
+> reorder interval — specifically when `recency_days` exceeds the 80th percentile of that
 > customer's **own** historical inter-purchase gaps.
 
 A wholesale buyer who reorders every three weeks and has been silent 90 days is in trouble. A gift
@@ -68,8 +69,10 @@ separate them; a per-customer threshold can. Customers with only one purchase ha
 so they get a named fallback: they are at risk once their silence exceeds the median first-repeat
 gap of 57.0 days observed across everyone who did come back.
 
-Under that rule **50.44%** of customers are at risk, not 20%. The distribution is what makes it
-useful:
+Under that rule **50.44%** of customers are at risk, not 20%. That headline covers both
+populations — 1,563 flagged against their own gap history and 1,389 single-purchase customers
+flagged against the cohort benchmark — so read it as "silent longer than expected", not "past
+their own interval", which 1,618 of them do not have. The distribution is what makes it useful:
 
 | Monetary quintile | Customers | At risk | Rate |
 | --- | --- | --- | --- |
@@ -98,9 +101,9 @@ or refute it. It is not on the site and it is not in `findings.json`.
 
 The honest replacement is the revenue-concentration finding above, plus the one measure a
 retention programme would actually be judged against: **23.10% of customers never place a second
-order**, measured only on customers observed for at least 180 days so that recently acquired
-customers are not counted as lapsed for being new. Without that floor the same measure reads
-27.65%, and the difference is pure right-censoring.
+order** (1,145 of the 4,957 customers observed for at least 180 days). The floor is there so that
+recently acquired customers are not counted as lapsed merely for being new. Without it the same
+measure reads 27.65%, and the difference is pure right-censoring.
 
 ---
 

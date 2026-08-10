@@ -140,8 +140,11 @@ def _bare_axes(ax) -> None:
 def _save(fig, name: str) -> str:
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
     out = CHARTS_DIR / name
-    fig.savefig(out, transparent=True, bbox_inches="tight", pad_inches=0.02,
-                metadata={"Date": None})
+    # No bbox_inches="tight": it crops to content, which silently overrides figsize and
+    # gives every chart a different aspect ratio. Constrained layout fits the labels
+    # INSIDE the fixed house-style canvas instead, so all four SVGs come out identical
+    # in size and sit on the page plates at the same scale.
+    fig.savefig(out, transparent=True, metadata={"Date": None})
     plt.close(fig)
     print(f"[chart] {out}")
     return str(out)
@@ -151,7 +154,7 @@ def chart_segment_sizes(con) -> str:
     df = con.execute(
         "SELECT segment, n_customers, pct_revenue FROM segment_summary ORDER BY n_customers ASC"
     ).df()
-    fig, ax = plt.subplots(figsize=FIGSIZE)
+    fig, ax = plt.subplots(figsize=FIGSIZE, layout="constrained")
     # Colour by economic weight: segments carrying under 10% of revenue are de-emphasised.
     colours = [PRIMARY if p >= 10 else SECONDARY for p in df["pct_revenue"]]
     ax.barh(df["segment"], df["n_customers"], color=colours, height=0.68)
@@ -172,7 +175,7 @@ def chart_revenue_concentration(con) -> str:
     ).df()
     labels = [f"Q{q}" for q in df["monetary_quintile"]]
     labels[0] = "Q5\ntop 20%"
-    fig, ax = plt.subplots(figsize=FIGSIZE)
+    fig, ax = plt.subplots(figsize=FIGSIZE, layout="constrained")
     colours = [PRIMARY] + [SECONDARY] * (len(df) - 1)
     bars = ax.bar(labels, df["pct_revenue"], color=colours, width=0.62)
     for bar, pct in zip(bars, df["pct_revenue"]):
@@ -196,7 +199,7 @@ def chart_retention_curve(con) -> str:
            WHERE month_offset BETWEEN 1 AND 12 AND cohort_size >= 50
            ORDER BY cohort_month, month_offset"""
     ).df()
-    fig, ax = plt.subplots(figsize=FIGSIZE)
+    fig, ax = plt.subplots(figsize=FIGSIZE, layout="constrained")
     for _, grp in cohorts.groupby("cohort_month"):
         ax.plot(grp["month_offset"], grp["pct_retained"],
                 color=SECONDARY, linewidth=0.7, alpha=0.85, zorder=1)
@@ -221,7 +224,7 @@ def chart_churn_risk_by_value(con) -> str:
     df = con.execute(
         "SELECT monetary_quintile, pct_at_risk, n_at_risk FROM churn_risk_by_value ORDER BY monetary_quintile"
     ).df()
-    fig, ax = plt.subplots(figsize=FIGSIZE)
+    fig, ax = plt.subplots(figsize=FIGSIZE, layout="constrained")
     colours = [PRIMARY if q == 5 else SECONDARY for q in df["monetary_quintile"]]
     bars = ax.bar([f"Q{q}" for q in df["monetary_quintile"]], df["pct_at_risk"],
                   color=colours, width=0.62)
@@ -287,7 +290,9 @@ def main() -> None:
     print(retention.to_string(index=False))
 
     print("\n" + "=" * 74)
-    print("HEADLINE NUMBERS")
+    # Banner deliberately does NOT start with "HEADLINE": a re-runner greps ^HEADLINE and
+    # the banner would show up as a bogus 41st metric.
+    print("PUBLISHED NUMBERS")
     print("=" * 74)
     for key, _num, txt, unit, _label in metrics:
         print(f"HEADLINE {key} = {txt}")

@@ -150,6 +150,12 @@
       "unit": "customers",
       "label": "Customers observed at least 180 days with exactly one order"
     },
+    "n_customers_eligible_180d": {
+      "value": 4957.0,
+      "display": "4957",
+      "unit": "customers",
+      "label": "Denominator for pct_never_returned: customers observed at least 180 days"
+    },
     "pct_never_returned_uncensored": {
       "value": 27.65,
       "display": "27.65",

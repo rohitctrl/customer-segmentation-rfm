@@ -96,6 +96,10 @@ WITH m AS (
    '%', 'Customers observed at least 180 days who never placed a second order'),
   ('n_never_returned', (SELECT n_never_returned FROM one_and_done)::DOUBLE,
    'customers', 'Customers observed at least 180 days with exactly one order'),
+  -- Publish the denominator too: a rate whose base cannot be reconstructed from the
+  -- printed lines is not auditable, and "23% of what?" is the obvious first question.
+  ('n_customers_eligible_180d', (SELECT n_customers_eligible FROM one_and_done)::DOUBLE,
+   'customers', 'Denominator for pct_never_returned: customers observed at least 180 days'),
   ('pct_never_returned_uncensored', (SELECT pct_never_returned_uncensored FROM one_and_done),
    '%', 'Same measure without the 180-day floor (biased upward by right-censoring)'),
   ('month1_retention_pct',
