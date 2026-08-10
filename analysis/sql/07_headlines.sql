@@ -38,8 +38,12 @@ WITH m AS (
    (SELECT n_customers FROM monetary_quintiles WHERE monetary_quintile = 5),
    'customers', 'Customers in the top monetary quintile'),
 
+  -- Computed from UNROUNDED net revenue, not by adding up the already-rounded shares in
+  -- monetary_quintiles. Summing three 2dp roundings gives 1.10 + 2.93 + 6.11 = 10.14; the
+  -- true share is 10.1455%, which rounds to 10.15. Rounding then adding is the wrong order.
   ('bottom_three_quintiles_revenue_share_pct',
-   (SELECT round(sum(pct_revenue), 2) FROM monetary_quintiles WHERE monetary_quintile <= 3),
+   (SELECT round(100.0 * sum(net_revenue) FILTER (WHERE m_score <= 3) / sum(net_revenue), 2)
+      FROM rfm_segments),
    '%', 'Share of net revenue from the bottom 60% of customers by spend'),
 
   -- ============ SCALE / GRAIN (tests the "100K+ transactions" claim) ============

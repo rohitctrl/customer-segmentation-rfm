@@ -25,8 +25,8 @@
       "label": "Customers in the top monetary quintile"
     },
     "bottom_three_quintiles_revenue_share_pct": {
-      "value": 10.14,
-      "display": "10.14",
+      "value": 10.15,
+      "display": "10.15",
       "unit": "%",
       "label": "Share of net revenue from the bottom 60% of customers by spend"
     },

@@ -1,6 +1,6 @@
 # Customer Segmentation and Retention Analysis
 
-**The top 20% of customers by spend generate 76.77% of net revenue. The bottom 60% generate 10.14%.**
+**The top 20% of customers by spend generate 76.77% of net revenue. The bottom 60% generate 10.15%.**
 
 Across 794,165 clean transaction lines from 5,852 identified customers over two years of UK online
 retail, revenue is not merely skewed, it is concentrated to the point where the retention question
@@ -17,13 +17,18 @@ the charts.
 | Measure | Value |
 | --- | --- |
 | Net revenue from the top monetary quintile | **76.77%** (1,170 customers) |
-| Net revenue from the bottom three quintiles | 10.14% (3,512 customers) |
+| Net revenue from the bottom three quintiles | 10.15% (3,512 customers) |
 | Customers silent longer than their expected reorder interval | **50.44%** (2,952 of 5,852) |
 | Churn-risk rate among top-quintile customers | 20.94% (245 customers) |
 | Lifetime net revenue attached to those 245 | GBP 2,313,336.60 |
 | Customers who never placed a second order (observed 180+ days) | 23.10% (1,145 of 4,957) |
 | Repeat purchase rate in month 1 after acquisition | 23.34% |
 | Median days between a first and second purchase | 57.0 |
+
+Every share is rounded independently from unrounded revenue, so the per-quintile shares in
+`findings.json` will not always add to the grouped figures here: the bottom three quintiles read
+1.10 + 2.93 + 6.11 individually but 10.15 when computed as one ratio. Rounding is applied last,
+never to an input that is then summed.
 
 Full machine-readable output: [`results/findings.json`](results/findings.json).
 Priority action list: [`results/priority_retention_list.csv`](results/priority_retention_list.csv).
