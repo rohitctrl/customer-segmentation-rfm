@@ -1,0 +1,7 @@
+# The site/ directory is the written-up presentation of the analysis, not the analysis.
+# Excluding it keeps the repo language stats pointing at the actual work.
+site/** linguist-documentation=true
+
+# Linguist types SQL as data and leaves it out of the language stats by default.
+# This repo is SQL work, so opt it back in.
+*.sql linguist-detectable=true
